@@ -1,0 +1,35 @@
+experiment_name: xlmr_task_a_multilingual
+task: task_a
+model_name: xlm-roberta-large
+train_files:
+  - splits/task_a_en_train.jsonl
+  - splits/task_a_ar_train.jsonl
+dev_files:
+  - splits/task_a_en_dev.jsonl
+  - splits/task_a_ar_dev.jsonl
+output_dir: outputs/teachers/xlmr_task_a_multilingual
+seed: 13
+max_length: 128
+train_batch_size: 8
+eval_batch_size: 16
+learning_rate: 1.5e-5
+weight_decay: 0.01
+num_epochs: 3
+warmup_ratio: 0.1
+grad_accumulation_steps: 2
+max_grad_norm: 1.0
+dev_metric: sarcastic_f1
+mixed_precision: true
+save_hidden_representations: true
+save_logits: true
+save_predictions: true
+ranking_loss_weight: 0.0
+ranking_output: false
+num_labels: 2
+teacher_role: cue
+specialization_enabled: false
+specialization_strength: 1.0
+baseline_confidence_path:
+enable_swapped_pairs: false
+enable_hard_negatives: false
+hard_negative_ratio: 0.0
